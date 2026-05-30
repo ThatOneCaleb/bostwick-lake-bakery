@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bostwick Lake Bakery | Est. 1954 | Rockford, Michigan</title>
+  <meta name="description" content="The best donuts, the best people, the best service. Always. Family-owned bakery in Rockford & Plainfield, Michigan since 1954.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bakery: {
+              red: '#C41E2A',
+              'red-dark': '#9B1621',
+              'red-deep': '#6E0F18',
+              cream: '#FEF7F0',
+              'cream-dark': '#F5E6D8',
+              warm: '#2D1B14',
+              'warm-light': '#5C3D2E',
+              gold: '#D4956A',
+              'gold-light': '#E8C4A8',
+            }
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            body: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; color: #2D1B14; background: #FEF7F0; }
+
+    /* Grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FEF7F0; }
+    ::-webkit-scrollbar-thumb { background: #D4956A; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C41E2A; }
+
+    /* Typography */
+    .font-display { font-family: 'Fraunces', serif; }
+    .font-body { font-family: 'Outfit', sans-serif; }
+
+    .heading-xl {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+    }
+    .heading-lg {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .body-text {
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Layered shadows */
+    .shadow-bakery {
+      box-shadow:
+        0 1px 2px rgba(196, 30, 42, 0.04),
+        0 4px 8px rgba(196, 30, 42, 0.06),
+        0 12px 24px rgba(45, 27, 20, 0.04);
+    }
+    .shadow-bakery-lg {
+      box-shadow:
+        0 2px 4px rgba(196, 30, 42, 0.04),
+        0 8px 16px rgba(196, 30, 42, 0.08),
+        0 24px 48px rgba(45, 27, 20, 0.06);
+    }
+    .shadow-bakery-hover {
+      box-shadow:
+        0 4px 8px rgba(196, 30, 42, 0.08),
+        0 12px 24px rgba(196, 30, 42, 0.12),
+        0 32px 64px rgba(45, 27, 20, 0.08);
+    }
+
+    /* Button styles — NativeButton-inspired with spring scale + glow */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: #C41E2A;
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.4s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(196, 30, 42, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary:hover {
+      background: #9B1621;
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(196, 30, 42, 0.4);
+    }
+    .btn-primary:focus-visible { outline: 3px solid #D4956A; outline-offset: 3px; }
+    .btn-primary:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(196, 30, 42, 0.2); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: transparent;
+      color: #C41E2A;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      border: 2px solid #C41E2A;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease, box-shadow 0.4s ease;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { background: #C41E2A; color: white; transform: scale(1.03); box-shadow: 0 6px 20px rgba(196, 30, 42, 0.3); }
+    .btn-secondary:focus-visible { outline: 3px solid #D4956A; outline-offset: 3px; }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* Menu tabs */
+    .menu-tab {
+      padding: 10px 24px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: none;
+      background: transparent;
+      color: #5C3D2E;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-tab:hover { color: #C41E2A; }
+    .menu-tab:focus-visible { outline: 2px solid #D4956A; outline-offset: 2px; }
+    .menu-tab.active {
+      color: #C41E2A;
+      border-bottom-color: #C41E2A;
+      font-weight: 600;
+    }
+
+    /* Menu category visibility */
+    .menu-category { display: none; }
+    .menu-category.active { display: grid; }
+
+    /* Nav link hover */
+    .nav-link {
+      position: relative;
+      color: #2D1B14;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #C41E2A;
+      transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-link:hover { color: #C41E2A; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:focus-visible { outline: 2px solid #D4956A; outline-offset: 4px; border-radius: 2px; }
+
+    /* Location card */
+    .location-card {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      border-top: 4px solid #C41E2A;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+    .location-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 4px 8px rgba(196, 30, 42, 0.08),
+        0 12px 24px rgba(196, 30, 42, 0.12),
+        0 32px 64px rgba(45, 27, 20, 0.08);
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Decorative divider */
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+    }
+    .divider-ornament::before,
+    .divider-ornament::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: #D4956A;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 27, 20, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 300px;
+      height: 100%;
+      background: #FEF7F0;
+      z-index: 91;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      padding: 80px 40px 40px;
+    }
+    .mobile-menu.open .mobile-menu-panel {
+      transform: translateX(0);
+    }
+    .mobile-nav-link {
+      display: block;
+      padding: 16px 0;
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #2D1B14;
+      text-decoration: none;
+      border-bottom: 1px solid #F5E6D8;
+      transition: color 0.2s ease;
+    }
+    .mobile-nav-link:hover { color: #C41E2A; }
+
+    /* Hero image treatment */
+    .hero-image-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-image-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45, 27, 20, 0.7) 0%, rgba(45, 27, 20, 0.3) 40%, rgba(45, 27, 20, 0.15) 100%);
+    }
+    .hero-image-wrapper img {
+      mix-blend-mode: multiply;
+    }
+
+    /* Section label */
+    .section-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #D4956A;
+    }
+
+    /* Menu item */
+    .menu-item {
+      padding: 18px 22px;
+      border-radius: 8px;
+      border-left: 3px solid #F5E6D8;
+      background: rgba(254, 247, 240, 0.5);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-item:hover {
+      background: rgba(212, 149, 106, 0.08);
+      border-left-color: #C41E2A;
+    }
+
+    /* Scroll offset for anchor links under fixed nav */
+    #about, #menu, #locations {
+      scroll-margin-top: 80px;
+    }
+
+    /* Hero secondary button on dark bg */
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 40px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(4px);
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+      text-decoration: none;
+    }
+    .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: white;
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+    }
+    .btn-hero-secondary:focus-visible { outline: 3px solid #D4956A; outline-offset: 3px; }
+    .btn-hero-secondary:active { transform: scale(0.97); }
+  </style>
+</head>
+<body class="bg-bakery-cream">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-bakery-cream/95 backdrop-blur-sm" style="box-shadow: 0 1px 0 rgba(212, 149, 106, 0.2);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-20">
+      <a href="#" class="flex-shrink-0">
+        <img src="brand_assets/logo.png" alt="Bostwick Bakery Est. 1954" class="h-12 w-auto">
+      </a>
+      <div class="hidden md:flex items-center gap-10">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#locations" class="nav-link">Locations</a>
+        <a href="https://order.toasttab.com/online/bostwick-bakery" target="_blank" rel="noopener" class="btn-primary">
+          Order Online
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <button id="menuToggle" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu">
+        <span class="block w-6 h-0.5 bg-bakery-warm transition-transform duration-300" id="bar1"></span>
+        <span class="block w-6 h-0.5 bg-bakery-warm transition-opacity duration-300" id="bar2"></span>
+        <span class="block w-6 h-0.5 bg-bakery-warm transition-transform duration-300" id="bar3"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-panel">
+      <a href="#about" class="mobile-nav-link" onclick="closeMobileMenu()">About</a>
+      <a href="#menu" class="mobile-nav-link" onclick="closeMobileMenu()">Menu</a>
+      <a href="#locations" class="mobile-nav-link" onclick="closeMobileMenu()">Locations</a>
+      <div class="mt-8">
+        <a href="https://order.toasttab.com/online/bostwick-bakery" target="_blank" rel="noopener" class="btn-primary w-full justify-center">
+          Order Online
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="relative min-h-screen flex items-end hero-image-wrapper">
+    <img
+      src="brand_assets/image-1.png"
+      alt="Fresh donuts in the Bostwick Bakery display case"
+      class="absolute inset-0 w-full h-full object-cover"
+    >
+    <div class="relative z-10 w-full px-6 lg:px-12 pb-16 lg:pb-24 pt-40">
+      <div class="max-w-7xl mx-auto">
+        <p class="section-label mb-4" style="color: #E8C4A8;">Since 1954</p>
+        <h1 class="heading-xl text-white text-5xl md:text-7xl lg:text-8xl mb-6 max-w-4xl">
+          The best donuts.<br>
+          <span class="italic font-medium" style="color: #E8C4A8;">The best people.</span>
+        </h1>
+        <p class="body-text text-white/80 text-lg md:text-xl max-w-xl mb-10">
+          Family-owned and serving Rockford & Plainfield, Michigan with fresh-baked donuts, cookies, pastries, and more every morning.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://order.toasttab.com/online/bostwick-bakery" target="_blank" rel="noopener" class="btn-primary" style="padding: 18px 40px; font-size: 1.05rem;">
+            Order Online
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="#menu" class="btn-hero-secondary">
+            View Menu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="py-24 lg:py-36 bg-bakery-cream">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div class="fade-in">
+          <p class="section-label mb-4">Our Story</p>
+          <h2 class="heading-lg text-bakery-warm text-4xl md:text-5xl mb-8">
+            Across from<br>beautiful<br>
+            <span class="italic" style="color: #C41E2A;">Bostwick Lake</span>
+          </h2>
+          <p class="body-text text-bakery-warm-light text-lg mb-6">
+            We got our start in Rockford, Michigan directly across from beautiful Bostwick Lake. Since 1954, we've held ourselves to a very high standard in quality, service, and professionalism.
+          </p>
+          <p class="body-text text-bakery-warm-light text-lg mb-8">
+            We serve nothing but high quality and great-tasting products. We care about our customers, employees, and the community like they're part of our own family.
+          </p>
+          <div class="divider-ornament text-bakery-gold font-display italic text-lg">
+            Always.
+          </div>
+        </div>
+        <div class="fade-in relative">
+          <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-bakery-lg relative">
+            <img
+              src="brand_assets/interior-Picsart-AiImageEnhancer.png"
+              alt="Inside Bostwick Bakery"
+              class="w-full h-full object-cover scale-110"
+              style="filter: contrast(1.08) saturate(1.15) brightness(1.02);"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(45, 27, 20, 0.25) 0%, transparent 40%); mix-blend-mode: multiply;"></div>
+            <div class="absolute inset-0" style="background: rgba(196, 30, 42, 0.04); mix-blend-mode: overlay;"></div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 bg-bakery-red text-white p-6 rounded-xl shadow-bakery-lg hidden lg:block">
+            <p class="font-display text-4xl font-bold">70+</p>
+            <p class="font-body text-sm font-medium tracking-wide uppercase opacity-80">Years Serving Michigan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MENU ==================== -->
+  <section id="menu" class="py-24 lg:py-36" style="background: white;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-4">What We Serve</p>
+        <h2 class="heading-lg text-bakery-warm text-4xl md:text-5xl mb-4">Our Menu</h2>
+        <p class="body-text text-bakery-warm-light text-lg max-w-2xl mx-auto">
+          Everything is made fresh daily. From our signature donuts to hearty lunch plates, there's something for everyone.
+        </p>
+      </div>
+
+      <!-- Menu Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-12 border-b border-bakery-cream-dark pb-0" id="menuTabs">
+        <button class="menu-tab active" data-tab="donuts">Donuts</button>
+        <button class="menu-tab" data-tab="cookies">Cookies</button>
+        <button class="menu-tab" data-tab="pastries">Pastries</button>
+        <button class="menu-tab" data-tab="breakfast">Breakfast</button>
+        <button class="menu-tab" data-tab="lunch">Lunch</button>
+        <button class="menu-tab" data-tab="drinks">Drinks</button>
+      </div>
+
+      <!-- Donuts -->
+      <div class="menu-category active" id="donuts">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Raised Donuts</p><p class="text-sm text-bakery-warm-light mt-1">Classic light and fluffy glazed</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Long Johns</p><p class="text-sm text-bakery-warm-light mt-1">Cream and custard filled</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Fried Cinnamon Rolls</p><p class="text-sm text-bakery-warm-light mt-1">Glazed, chocolate, butter cream, butter scotch</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Twists</p><p class="text-sm text-bakery-warm-light mt-1">Hand-twisted, golden fried</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Apple Fritters</p><p class="text-sm text-bakery-warm-light mt-1">Loaded with real apple pieces</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Cake Donuts</p><p class="text-sm text-bakery-warm-light mt-1">Dense, rich, and perfectly sweet</p></div>
+        </div>
+      </div>
+
+      <!-- Cookies -->
+      <div class="menu-category" id="cookies">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Chocolate No-Bakes</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Peanut Butter No-Bakes</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Frosted Sugar Cookies</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Date Filled</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Molasses</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Monster Cookies</p><p class="text-sm text-bakery-warm-light mt-1">Peanut butter, M&Ms, chocolate chips & oatmeal</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Snickerdoodles</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Oatmeal Raisin</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Oatmeal Scotchies</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">White Chocolate Chip</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Peanut Butter</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Peanut Butter Chocolate Chip</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Peanut Butter Cups</p><p class="text-sm text-bakery-warm-light mt-1">Peanut cookie filled with real peanut butter, topped with chocolate frosting</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">M&M Cookies</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Chocolate Chip</p></div>
+        </div>
+      </div>
+
+      <!-- Pastries -->
+      <div class="menu-category" id="pastries">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Danish</p><p class="text-sm text-bakery-warm-light mt-1">Flaky, buttery, and filled</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Turnover</p><p class="text-sm text-bakery-warm-light mt-1">Golden pastry with fruit filling</p></div>
+        </div>
+      </div>
+
+      <!-- Breakfast -->
+      <div class="menu-category" id="breakfast">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="menu-item">
+            <p class="font-body font-medium text-bakery-warm">Breakfast Sandwiches</p>
+            <p class="text-sm text-bakery-warm-light mt-1">Egg, cheese & your choice of sausage, ham, or bacon on a fresh homemade bun</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="menu-category" id="lunch">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">1/2 lb. "Bostwick" Burger</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">1/4 lb. "Junior" Burger</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Hotdogs</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Chilidogs</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Sloppy Joes</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Chili Cheese Fries</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Regular Cut Fries</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Ham & Cheese Sandwich</p></div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="menu-category" id="drinks">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Coffee</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Cappuccino</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Hot Chocolate</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Coke Products</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Milk</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Orange Juice</p></div>
+          <div class="menu-item"><p class="font-body font-medium text-bakery-warm">Minute Maid Juices</p></div>
+        </div>
+      </div>
+
+      <div class="text-center mt-16">
+        <a href="https://order.toasttab.com/online/bostwick-bakery" target="_blank" rel="noopener" class="btn-primary">
+          Order Online
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATIONS ==================== -->
+  <section id="locations" class="py-24 lg:py-36 bg-bakery-cream">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-4">Visit Us</p>
+        <h2 class="heading-lg text-bakery-warm text-4xl md:text-5xl mb-4">Our Locations</h2>
+        <p class="body-text text-bakery-warm-light text-lg max-w-2xl mx-auto">
+          Two locations to serve you. Come grab a fresh donut and a cup of coffee.
+        </p>
+      </div>
+
+      <!-- Hours Banner -->
+      <div class="bg-bakery-red text-white rounded-2xl p-8 mb-12 text-center shadow-bakery-lg fade-in">
+        <p class="font-display text-xl font-semibold mb-3">Hours (All Locations)</p>
+        <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 body-text text-white/90">
+          <span><strong class="font-semibold text-white">Mon & Tue:</strong> Closed</span>
+          <span><strong class="font-semibold text-white">Wed - Fri:</strong> 6am - 2pm</span>
+          <span><strong class="font-semibold text-white">Saturday:</strong> 6am - 1pm</span>
+          <span><strong class="font-semibold text-white">Sunday:</strong> 7am - 1pm</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Rockford -->
+        <div class="location-card shadow-bakery fade-in">
+          <div class="flex items-start gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full bg-bakery-red/10 flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C41E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-2xl font-semibold text-bakery-warm">Rockford</h3>
+              <p class="text-sm text-bakery-gold font-medium uppercase tracking-wider mt-1">Original Location</p>
+            </div>
+          </div>
+          <p class="body-text text-bakery-warm-light text-lg mb-2">8570 Belding Rd.</p>
+          <p class="body-text text-bakery-warm-light text-lg mb-2">Rockford, MI</p>
+          <a href="tel:6168749065" class="inline-flex items-center gap-2 text-bakery-red font-medium mt-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-bakery-gold focus-visible:outline-offset-2 rounded">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (616) 874-9065
+          </a>
+        </div>
+
+        <!-- Plainfield -->
+        <div class="location-card shadow-bakery fade-in">
+          <div class="flex items-start gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full bg-bakery-red/10 flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C41E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-2xl font-semibold text-bakery-warm">Plainfield</h3>
+              <p class="text-sm text-bakery-gold font-medium uppercase tracking-wider mt-1">Second Location</p>
+            </div>
+          </div>
+          <p class="body-text text-bakery-warm-light text-lg mb-2">4029 Plainfield Ave.</p>
+          <p class="body-text text-bakery-warm-light text-lg mb-2">Grand Rapids, MI</p>
+          <a href="tel:6163655100" class="inline-flex items-center gap-2 text-bakery-red font-medium mt-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-bakery-gold focus-visible:outline-offset-2 rounded">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (616) 365-5100
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA BANNER ==================== -->
+  <section class="py-20 lg:py-28 bg-bakery-warm relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div style="background-image: radial-gradient(circle at 20% 50%, rgba(196, 30, 42, 0.3) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(212, 149, 106, 0.3) 0%, transparent 50%); width: 100%; height: 100%;"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative z-10 fade-in">
+      <p class="section-label mb-4" style="color: #D4956A;">Don't Wait</p>
+      <h2 class="heading-lg text-white text-4xl md:text-5xl mb-6">
+        Fresh donuts go fast.<br>
+        <span class="italic" style="color: #E8C4A8;">Order ahead.</span>
+      </h2>
+      <p class="body-text text-white/70 text-lg max-w-xl mx-auto mb-10">
+        Skip the line and have your favorites ready when you arrive. Order online for pickup at either location.
+      </p>
+      <a href="https://order.toasttab.com/online/bostwick-bakery" target="_blank" rel="noopener" class="btn-primary" style="padding: 18px 40px; font-size: 1.05rem; background: white; color: #C41E2A;">
+        Order Now
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-bakery-warm text-white py-16 lg:py-20" style="border-top: 4px solid #C41E2A;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid md:grid-cols-3 gap-12 lg:gap-16 mb-16">
+        <!-- Brand -->
+        <div>
+          <img src="brand_assets/logo.png" alt="Bostwick Bakery" class="h-14 w-auto mb-6 brightness-0 invert">
+          <p class="body-text text-white/60 text-sm max-w-xs">
+            The best donuts, the best people, the best service. Always.
+          </p>
+        </div>
+        <!-- Quick Links -->
+        <div>
+          <p class="font-display text-lg font-semibold mb-6">Quick Links</p>
+          <div class="flex flex-col gap-3">
+            <a href="#about" class="body-text text-white/60 hover:text-white transition-colors duration-200 text-sm">About Us</a>
+            <a href="#menu" class="body-text text-white/60 hover:text-white transition-colors duration-200 text-sm">Menu</a>
+            <a href="#locations" class="body-text text-white/60 hover:text-white transition-colors duration-200 text-sm">Locations</a>
+            <a href="https://order.toasttab.com/online/bostwick-bakery" target="_blank" rel="noopener" class="body-text text-white/60 hover:text-white transition-colors duration-200 text-sm">Order Online</a>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div>
+          <p class="font-display text-lg font-semibold mb-6">Contact</p>
+          <div class="flex flex-col gap-3">
+            <p class="body-text text-white/60 text-sm">Rockford: <a href="tel:6168749065" class="text-white/80 hover:text-white transition-colors duration-200">(616) 874-9065</a></p>
+            <p class="body-text text-white/60 text-sm">Plainfield: <a href="tel:6163655100" class="text-white/80 hover:text-white transition-colors duration-200">(616) 365-5100</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="body-text text-white/40 text-sm">&copy; 2026 Bostwick Lake Bakery. All rights reserved.</p>
+        <p class="body-text text-white/40 text-sm">Est. 1954 &middot; Rockford, Michigan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      bar1.style.transform = menuOpen ? 'rotate(45deg) translate(4px, 4px)' : '';
+      bar2.style.opacity = menuOpen ? '0' : '1';
+      bar3.style.transform = menuOpen ? 'rotate(-45deg) translate(4px, -4px)' : '';
+    });
+
+    function closeMobileMenu() {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      bar1.style.transform = '';
+      bar2.style.opacity = '1';
+      bar3.style.transform = '';
+    }
+
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) closeMobileMenu();
+    });
+
+    // Menu tabs
+    const tabs = document.querySelectorAll('.menu-tab');
+    const categories = document.querySelectorAll('.menu-category');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        categories.forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Fade-in on scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Navbar background on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(254, 247, 240, 0.98)';
+        nav.style.boxShadow = '0 1px 3px rgba(45, 27, 20, 0.08), 0 4px 12px rgba(45, 27, 20, 0.04)';
+      } else {
+        nav.style.background = 'rgba(254, 247, 240, 0.95)';
+        nav.style.boxShadow = '0 1px 0 rgba(212, 149, 106, 0.2)';
+      }
+    });
+  </script>
+</body>
+</html>
